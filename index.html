@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b5bf0">
+<title>Detektif Komputasional - Koding & KA Kelas 5</title>
+<style>
+:root{--bg:#f3f6ff;--card:#fff;--ink:#1f2540;--muted:#69708f;--pri:#5b5bf0;--pri2:#7c7cff;--ok:#1fae6f;--okbg:#e4f8ee;--bad:#e8456b;--badbg:#fde9ee;--warn:#ffb703;--line:#e2e6f4;--shadow:0 4px 14px rgba(40,50,120,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#12152b;--card:#1d2142;--ink:#eef0ff;--muted:#a3a9cf;--line:#2d3263;--okbg:#14382b;--badbg:#431b2a;--shadow:0 4px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+html.kelas{font-size:19.5px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.4;overscroll-behavior-y:contain}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+#wrap{max-width:520px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
+#top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;gap:8px;align-items:center;padding:10px 0 8px}
+#top:empty{display:none}
+.chip{background:var(--card);border-radius:999px;padding:6px 11px;font-weight:700;font-size:.82rem;box-shadow:var(--shadow);white-space:nowrap;border:0}
+.chip.who{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
+h1,h2,h3{margin:0}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin:12px 0}
+.hero{display:flex;gap:12px;align-items:center}
+.koka{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;font-size:30px;flex:none;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.muted{color:var(--muted);font-size:.85rem}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--warn),#ff7b00);border-radius:99px;transition:width .4s}
+.sec{margin:20px 2px 4px;font-weight:800;font-size:1rem;display:flex;align-items:center;gap:8px}
+.node{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border-radius:18px;padding:12px 14px;margin:8px 0;box-shadow:var(--shadow);min-height:64px;border:2px solid transparent}
+.node:active:not(:disabled){transform:scale(.98)}
+.node .ni{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:24px;flex:none}
+.node .nt{flex:1;min-width:0}.node .nt b{display:block}.node .nt small{color:var(--muted)}
+.node .ns{font-size:1.05rem;letter-spacing:1px;color:var(--warn);white-space:nowrap}
+.node .ns .off{color:var(--line)}
+.node.done{border-color:var(--ok)}
+.node.next{border-color:var(--pri)}
+.node.lock{opacity:.55}
+.boss{background:linear-gradient(135deg,#ff7b00,#e8456b);color:#fff}
+.boss .nt small,.boss .ns{color:#ffe9c4}
+.boss .ni{background:rgba(255,255,255,.2)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--card);border-radius:14px;padding:12px 14px;font-weight:700;box-shadow:var(--shadow);flex:1;min-width:130px;text-align:center}
+.primary{display:block;width:100%;background:var(--pri);color:#fff;border-radius:16px;padding:15px;font-weight:800;font-size:1.02rem;box-shadow:0 4px 0 #3c3cc4;margin-top:12px}
+.primary:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #3c3cc4}
+.primary:disabled{background:var(--line);color:var(--muted);box-shadow:none}
+.primary.ok{background:var(--ok);box-shadow:0 4px 0 #148556}
+.primary.ghost{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+input[type=text]{width:100%;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.bdg{width:calc(25% - 6px);text-align:center;font-size:.68rem;line-height:1.15;color:var(--muted)}
+.bdg i{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:16px;background:var(--bg);font-style:normal;font-size:26px;filter:grayscale(1);opacity:.45;margin-bottom:3px}
+.bdg.on i{filter:none;opacity:1;background:var(--okbg)}
+.bdg.on{color:var(--ink)}
+/* concept */
+.cbig{font-size:2.2rem;text-align:center}
+.cH{font-size:1.35rem;font-weight:800;margin:6px 0}
+.cP{font-size:1.05rem}
+.ex{background:var(--bg);border-radius:14px;padding:12px;margin-top:12px;font-size:.98rem;border-left:5px solid var(--pri)}
+.dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pri);width:22px;border-radius:6px}
+/* play */
+.qhead{display:flex;align-items:center;gap:10px;padding:2px 0 8px}
+.x{background:var(--card);width:38px;height:38px;border-radius:12px;font-weight:800;box-shadow:var(--shadow)}
+.bar{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .35s}
+.hearts{font-size:1rem;white-space:nowrap}
+.combo{text-align:center;font-weight:800;color:#e8590c;font-size:.9rem;min-height:1.2em}
+.qbox{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.qtype{font-size:.72rem;font-weight:800;color:var(--pri);text-transform:uppercase;letter-spacing:.06em}
+.q{font-size:1.15rem;margin:6px 0 10px;line-height:1.35}
+.ctx{background:var(--bg);padding:10px 12px;border-radius:12px;font-size:.95rem;margin:0 0 10px}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
+.seq span{min-width:46px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:1.3rem;font-weight:800;text-align:center}
+.seq span.qm{background:var(--warn);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.opts{display:grid;gap:10px}
+.opts.grid{grid-template-columns:1fr 1fr}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;min-height:52px;font-weight:600}
+.opts.grid .opt{text-align:center;font-size:1.25rem}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt.ok,.tile.ok,.ml.ok,.mr.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad,.tile.bad{background:var(--badbg);border-color:var(--bad)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{text-align:center;font-weight:800;font-size:1.05rem}
+.slots{display:grid;gap:8px;margin-bottom:12px}
+.slot{min-height:50px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;padding:0 12px;color:var(--muted);font-size:.85rem}
+.tile{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px;font-weight:600;min-height:50px}
+.tile b{background:var(--pri);color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.8rem;flex:none}
+.pool{display:grid;gap:8px}
+.sortcard{text-align:center;font-size:1.3rem;font-weight:800;padding:22px 12px;background:var(--bg);border-radius:16px;border:2px solid var(--line);margin:6px 0 14px;word-break:break-word}
+.bks{display:grid;gap:8px}
+.bk{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 6px;font-weight:800;font-size:.9rem;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bk small{color:var(--muted);font-weight:600}
+.bk.pop{background:var(--okbg);border-color:var(--ok);animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.hint{min-height:1.4em;text-align:center;color:var(--bad);font-weight:700;font-size:.9rem;margin-top:8px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.ml,.mr{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 8px;font-weight:600;font-size:.88rem;min-height:56px;text-align:center}
+.ml.sel{border-color:var(--pri);background:var(--card);box-shadow:0 0 0 3px rgba(91,91,240,.25)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#fb{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;margin-top:12px}
+.fb{border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:up .25s}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.fb.perfect,.fb.partial{background:var(--okbg);border:2px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:2px solid var(--bad)}
+.fb h3{font-size:1.05rem}
+.fb p{margin:4px 0 0;font-size:.92rem}
+.fb ol{margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.kk{font-size:.88rem;color:var(--muted);margin-bottom:4px}
+.disc{font-weight:700}
+/* result */
+.res{text-align:center}
+.bigstars{font-size:2.6rem;letter-spacing:4px;color:var(--warn);margin:6px 0}
+.bigstars .off{color:var(--line)}
+.stat{display:flex;gap:8px;margin:12px 0}
+.stat div{flex:1;background:var(--bg);border-radius:14px;padding:10px;font-weight:800}
+.stat small{display:block;color:var(--muted);font-weight:600}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.conf span{position:absolute;top:-30px;font-size:24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+/* kamus & papan */
+.term{padding:12px 0;border-bottom:1px solid var(--line)}
+.term b{color:var(--pri)}
+.term small{display:inline-block;background:var(--bg);border-radius:8px;padding:1px 8px;margin-left:6px;color:var(--muted)}
+.lb{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lb .n{width:28px;font-weight:800;color:var(--muted)}
+.lb .nm{flex:1;font-weight:700}
+.plist{display:grid;gap:8px;margin-top:10px}
+.pl{display:flex;gap:8px}
+.pl .btn{text-align:left}
+.pl .del{flex:none;min-width:46px;background:var(--badbg)}
+.credit{text-align:center;color:var(--muted);font-size:.8rem;margin:18px 0 4px}
+.credit b{color:var(--ink)}
+/* asesmen */
+.node.asm{background:linear-gradient(135deg,#0ea5a4,#2563eb);color:#fff;margin-top:14px}
+.node.asm .nt small,.node.asm .ns{color:#d6f3ff}
+.node.asm .ni{background:rgba(255,255,255,.22)}
+.aimg{display:block;width:100%;max-width:380px;margin:2px auto 12px;border-radius:14px;background:var(--bg)}
+.aimg text{fill:var(--ink)}
+.aimg text.w{fill:#fff}
+.aimg text.m{fill:var(--muted)}
+.opt .lt{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--line);margin-right:10px;font-size:.8rem;vertical-align:middle}
+.opt.sel{border-color:var(--pri);background:var(--card);box-shadow:0 0 0 3px rgba(91,91,240,.25)}
+.opt.sel .lt{background:var(--pri);color:#fff}
+.qgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}
+.qn{aspect-ratio:1;border-radius:8px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:.72rem;padding:0;border:2px solid transparent}
+.qn.an{background:var(--pri2);color:#fff}
+.qn.ok{background:var(--okbg);border-color:var(--ok)}
+.qn.bad{background:var(--badbg);border-color:var(--bad)}
+.qn.cur{border-color:var(--warn)}
+.navrow{display:flex;gap:8px;margin-top:12px}
+.navrow .btn{min-width:0}
+.rv{margin:12px 0}
+.rv .opt{cursor:default;margin-bottom:8px}
+.tag{font-size:.7rem;font-weight:800;margin-left:6px}
+.fb.inl{box-shadow:none;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="top"></div>
+  <main id="screen"></main>
+</div>
+<div id="conf" class="conf"></div>
+<script>
+(function(){
+'use strict';
+
+/* ================= UTIL ================= */
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+var mem={};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var TODAY=function(){return dkey(new Date())};
+var YEST=function(){return dkey(new Date(Date.now()-864e5))};
+
+/* ================= SOUND / FX ================= */
+var AC=null;
+function beep(f,d,type,v){
+  if(!DB.sound)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.08;
+    o.connect(g);g.connect(AC.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d);
+  }catch(e){}
+}
+var sfx={
+  ok:function(){beep(660,.12);setTimeout(function(){beep(880,.16)},90)},
+  bad:function(){beep(190,.28,'square',.05)},
+  win:function(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,.2)},i*110)})}
+};
+function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function confetti(){
+  var c=$('#conf');if(!c)return;
+  var em=['⭐','🎉','✨','🏆','🔥','💎'],h='';
+  for(var i=0;i<34;i++){h+='<span style="left:'+Math.random()*100+'%;animation-duration:'+(2+Math.random()*2.2)+'s;animation-delay:'+Math.random()*.6+'s;font-size:'+(18+Math.random()*16)+'px">'+pick(em)+'</span>'}
+  c.innerHTML=h;setTimeout(function(){c.innerHTML=''},5200);
+}
+
+/* ================= DATA: KONTEN ================= */
+var LBL={mcq:'Pilih jawaban',tf:'Benar atau Salah?',order:'Urutkan',sort:'Kelompokkan',match:'Pasangkan'};
+
+var LV=[
+/* ---------- BAB 1 ---------- */
+{id:1,bab:1,icon:'🧩',title:'Dekomposisi',sub:'Pecah masalah besar',
+ cards:[
+  {i:'🧩',h:'Dekomposisi',p:'Memecah <b>masalah besar</b> menjadi <b>bagian-bagian kecil</b> supaya mudah dikerjakan.',ex:'🏠 Bereskan kamar → ambil sapu → menyapu → rapikan meja → susun buku'},
+  {i:'🍊',h:'Kenapa penting?',p:'Tugas besar bikin bingung mulai dari mana. Kalau dipecah, tinggal kerjakan <b>satu per satu</b>.',ex:'“Buat jus jeruk” → cuci → belah → peras → tuang → aduk'}
+ ],
+ qs:[
+  {t:'mcq',q:'Dekomposisi artinya …',o:['Memecah masalah besar jadi bagian kecil','Menggabungkan semua masalah jadi satu','Mengulang langkah yang sama terus','Mengabaikan masalah kecil'],a:0,e:'Dekomposisi = memecah masalah besar menjadi bagian-bagian kecil.'},
+  {t:'order',q:'Susun jalur benar untuk membereskan kamar Rafi.',items:['Ambil sapu','Menyapu lantai','Merapikan meja','Menyusun buku'],e:'Tugas besar dipecah jadi 4 langkah kecil.'},
+  {t:'sort',q:'Mana jalur yang menyelesaikan tugas “bereskan kamar”?',buckets:['✅ Jalur benar','❌ Jalur salah'],items:[['Ambil sapu',0],['Bermain gawai',1],['Menyapu lantai',0],['Tidur',1],['Merapikan meja',0],['Kamar dibiarkan berantakan',1]],e:'Jalur benar: ambil sapu → menyapu → merapikan meja → menyusun buku.'},
+  {t:'tf',q:'Dekomposisi berarti menyatukan banyak masalah menjadi satu masalah besar.',a:false,e:'Kebalikannya. Dekomposisi memecah masalah besar jadi kecil.'},
+  {t:'mcq',q:'Kamu disuruh “buat jus jeruk” tapi bingung mulai dari mana. Apa yang sebaiknya dilakukan?',o:['Pecah jadi langkah kecil: cuci, belah, peras, tuang, aduk','Langsung peras sambil menebak-nebak','Menunggu orang lain mengerjakan','Berhenti karena terlalu rumit'],a:0,e:'Pecah jadi langkah kecil, lalu kerjakan satu per satu.'},
+  {t:'mcq',q:'Masalah besar “sering ada barang tertinggal” bisa dipecah menjadi …',o:['Bangun terlambat, sarapan tergesa-gesa, tidak memeriksa tas','Cuaca cerah, jalan ramai, lampu merah','Tas besar, sepatu baru, topi merah','Guru baru, kelas baru, buku baru'],a:0,e:'Itulah bagian-bagian kecil penyebab barang tertinggal.'}
+ ]},
+{id:2,bab:1,icon:'🔁',title:'Pengenalan Pola',sub:'Temukan yang berulang',
+ cards:[
+  {i:'🔁',h:'Pola',p:'Hal yang <b>berulang</b>. Kalau tahu polanya, kamu bisa <b>menebak yang berikutnya</b>.',ex:'🔴🟡🔴🟡 → berikutnya 🔴'},
+  {i:'🎨',h:'Jenis pola',p:'Ada pola <b>bentuk</b>, pola <b>warna</b>, dan pola <b>bilangan</b>.',ex:'Bilangan: 2, 4, 6, 8 → selalu bertambah 2'},
+  {i:'📅',h:'Pengenalan pola',p:'Kemampuan melihat hal berulang. Hasilnya: kerja lebih cepat dan bisa memprediksi.',ex:'Jadwal pelajaran tiap minggu sama → buku bisa disiapkan lebih cepat'}
+ ],
+ qs:[
+  {t:'mcq',lbl:'Lanjutkan pola',q:'Apa warna berikutnya?',seq:['🔴','🟡','🔴','🟡','❓'],o:['🔴','🟡','🔵'],a:0,e:'Merah-kuning berulang, jadi berikutnya merah.'},
+  {t:'mcq',lbl:'Lanjutkan pola',q:'Angka berikutnya?',seq:['2','4','6','8','❓'],o:['9','10','12','14'],a:1,e:'Selalu bertambah 2, jadi 8 + 2 = 10.'},
+  {t:'mcq',lbl:'Lanjutkan pola',q:'Huruf berikutnya?',seq:['A','C','E','G','❓'],o:['H','I','J','K'],a:1,e:'Melompati satu huruf: A, C, E, G, I.'},
+  {t:'mcq',lbl:'Lanjutkan pola',q:'Bentuk berikutnya?',seq:['⚽','⭐','🔺','⚽','⭐','🔺','⚽','⭐','❓'],o:['🔺','⚽','⭐'],a:0,e:'Urutan bola-bintang-segitiga terus berulang.'},
+  {t:'mcq',lbl:'Lanjutkan pola',q:'Pola suara: lengkapi bagian kosong.',seq:['Tok-tok-bam','Tok-tok-bim','Tok-tok-❓'],o:['bom','bum','bem','bam'],a:1,e:'Vokalnya berganti a, i, u: bam, bim, bum.'},
+  {t:'sort',q:'Pola apa ini?',buckets:['🔷 Bentuk','🎨 Warna','🔢 Bilangan'],items:[['2, 4, 6, 8',2],['🔴🔵🔴🔵',1],['🔺⬛🔺⬛',0],['10, 20, 30, 40',2],['🟢🟡🟢🟡',1],['⭕⬜⭕⬜',0]],e:'Bentuk = bangun yang berulang, warna = urutan warna, bilangan = deret angka.'},
+  {t:'mcq',q:'Bangun terlambat → tergesa-gesa → barang tertinggal. Kejadian berulang seperti ini disebut …',o:['Pola','Abstraksi','Perangkat keras','Kata sandi'],a:0,e:'Hal yang terjadi berulang = pola.'},
+  {t:'tf',q:'Pola adalah sesuatu yang hanya muncul satu kali saja.',a:false,e:'Pola itu berulang.'}
+ ]},
+{id:3,bab:1,icon:'🎯',title:'Abstraksi',sub:'Fokus yang penting',
+ cards:[
+  {i:'🎯',h:'Abstraksi',p:'Fokus pada hal <b>penting</b> saja, abaikan yang tidak perlu.',ex:'🗺️ Peta sekolah cukup menunjukkan ruang kelas, kantin, lapangan'},
+  {i:'🔎',h:'Contoh sehari-hari',p:'Cari nama teman di daftar panjang? Cukup lihat <b>huruf awalnya</b>, tidak usah baca semua.',ex:'Masalah jadi lebih sederhana dan lebih cepat selesai'}
+ ],
+ qs:[
+  {t:'mcq',q:'Mencari nama teman di daftar panjang dengan melihat huruf awalnya saja. Ini contoh …',o:['Abstraksi','Algoritma','Dekomposisi','Pseudocode'],a:0,e:'Hanya fokus pada hal penting = abstraksi.'},
+  {t:'sort',q:'Menggambar peta sekolah. Mana yang PENTING digambar?',buckets:['⭐ Penting','🗑️ Boleh diabaikan'],items:[['Ruang kelas',0],['Kantin',0],['Lapangan',0],['Setiap jendela',1],['Pohon di taman',1],['Bangku taman',1]],e:'Peta cukup memuat bagian utama, tidak perlu setiap jendela, pohon, atau bangku.'},
+  {t:'mcq',q:'Pepi melihat kucing oren membawa sesuatu ke taman. Di sana Rafi mencari gulungan benang biru yang hilang. Apa hal PALING penting?',o:['Rafi kehilangan gulungan benang biru','Pepi bermain di halaman rumah','Ada sebuah taman','Kucingnya berwarna oren'],a:0,e:'Inti masalahnya: gulungan benang biru Rafi hilang.'},
+  {t:'sort',q:'Mencari buku “Petualangan Robot Pintar” di perpustakaan. Apa yang perlu diperhatikan?',buckets:['👀 Perhatikan','🙈 Abaikan'],items:[['Judul buku',0],['Poster lomba menggambar',1],['Majalah tahun 1999',1],['Komik superhero',1]],e:'Yang dicari adalah judul buku. Lainnya bisa diabaikan.'},
+  {t:'tf',q:'Abstraksi membantu kita fokus pada hal penting dan mengabaikan yang tidak perlu.',a:true,e:'Betul, itu inti abstraksi.'},
+  {t:'mcq',q:'Kalau informasinya terlalu banyak, abstraksi membantu kita …',o:['Fokus ke yang penting','Menghafal semuanya','Mengubah urutan','Menghapus semua informasi'],a:0,e:'Fokus pada yang penting membuat masalah lebih sederhana.'}
+ ]},
+{id:4,bab:1,icon:'📋',title:'Algoritma',sub:'Langkah berurutan',
+ cards:[
+  {i:'📋',h:'Algoritma',p:'<b>Urutan langkah</b> untuk menyelesaikan masalah. Urutan salah → tujuan bisa gagal.',ex:'🔌 Colok kabel dulu, baru tekan tombol power'},
+  {i:'🪥',h:'Bukan cuma milik komputer',p:'Kamu sudah memakainya: bersiap sekolah, menyikat gigi, eksperimen sains.',ex:'Langkah jelas + berurutan = mudah diikuti siapa saja'}
+ ],
+ qs:[
+  {t:'mcq',q:'Algoritma adalah …',o:['Urutan langkah untuk menyelesaikan masalah','Alat untuk mengetik','Nama sebuah aplikasi','Gambar di layar'],a:0,e:'Algoritma = langkah-langkah berurutan.'},
+  {t:'order',q:'Menyiapkan perlengkapan sekolah pada malam hari.',items:['Cek jadwal pelajaran besok','Masukkan buku dan alat tulis sesuai jadwal','Siapkan seragam dan perlengkapan lain','Letakkan tas di tempat yang mudah terlihat'],e:'Cek jadwal dulu, baru tahu buku apa yang dimasukkan.'},
+  {t:'order',q:'Menyikat gigi dengan urutan yang benar.',items:['Ambil sikat gigi dan pasta gigi','Oleskan pasta gigi ke sikat','Sikat gigi dari depan, samping, hingga dalam','Kumur dengan air bersih','Bersihkan sikat gigi dan simpan kembali'],e:'Urutan menentukan hasil.'},
+  {t:'mcq',q:'Kamu menekan tombol power komputer SEBELUM mencolokkan kabelnya. Hasilnya?',o:['Tidak menyala, urutan salah membuat tujuan gagal','Menyala lebih cepat','Tidak ada pengaruh','Komputer jadi pintar'],a:0,e:'Kalau urutannya salah, tujuan bisa gagal.'},
+  {t:'order',q:'Mengenakan sepatu.',items:['Ambil sepasang sepatu','Masukkan kaki ke dalam sepatu','Ikat tali sepatu atau pasang perekatnya','Pastikan sepatu terasa nyaman'],e:'Mengikat tali sebelum memasukkan kaki jelas tidak masuk akal.'},
+  {t:'tf',q:'Algoritma hanya dipakai oleh komputer.',a:false,e:'Kita memakai algoritma setiap hari, tanpa sadar.'}
+ ]},
+{id:5,bab:1,icon:'📝',title:'Pseudocode',sub:'Tulis instruksi jelas',
+ cards:[
+  {i:'📝',h:'Pseudocode',p:'Cara menulis langkah-langkah dengan <b>bahasa sederhana</b>, bukan kode rumit.',ex:'Mulai → Ambil gelas → Tuang air panas → Masukkan teh → Selesai'},
+  {i:'📏',h:'Aturan menulis',p:'• Awali <b>Mulai</b>, akhiri <b>Selesai</b><br>• Urut, satu langkah = satu perintah<br>• Pakai kata kerja aktif (ambil, aduk, sajikan)',ex:'Pastikan tidak ada langkah yang terlewat'},
+  {i:'🧪',h:'Uji instruksimu',p:'Bayangkan langkahnya satu per satu. Kalau membingungkan, <b>perbaiki</b>.',ex:'Robot Arif menjatuhkan balok karena lupa langkah “sesuaikan ukuran balok”'}
+ ],
+ qs:[
+  {t:'order',q:'Susun pseudocode membuat teh.',items:['Mulai','Ambil gelas','Tuangkan air panas ke dalam gelas','Masukkan teh ke dalam gelas','Selesai'],e:'Diawali Mulai, ditutup Selesai, satu langkah satu perintah.'},
+  {t:'mcq',q:'Pseudocode diawali dan diakhiri dengan kata …',o:['Mulai dan Selesai','Buka dan Tutup','Awal dan Akhir','Go dan Stop'],a:0,e:'Mulai … Selesai.'},
+  {t:'sort',q:'Aturan pseudocode: benar atau bukan?',buckets:['✅ Aturan benar','❌ Bukan aturan'],items:[['Diawali kata “Mulai”',0],['Satu langkah satu perintah',0],['Pakai kata kerja aktif',0],['Pakai kode yang rumit',1],['Banyak perintah dalam satu kalimat panjang',1],['Urutan langkah diacak',1]],e:'Pseudocode itu sederhana, jelas, dan berurutan.'},
+  {t:'mcq',q:'Mana langkah pseudocode yang paling jelas?',o:['Masukkan 1 sendok gula ke dalam gelas','Gula','Beri gula lalu aduk lalu minum lalu cuci gelas','Mungkin tambah yang manis'],a:0,e:'Kata kerja aktif, satu perintah, jelas.'},
+  {t:'mcq',q:'Robot Arif menyusun balok tapi baloknya jatuh semua. Apa yang kurang di instruksinya?',o:['Langkah menyesuaikan ukuran balok sebelum disusun','Kata “Mulai”','Warna balok','Ukuran robotnya'],a:0,e:'Instruksi harus lengkap, tidak boleh ada langkah penting yang terlewat.'},
+  {t:'tf',q:'Pseudocode harus ditulis dengan bahasa pemrograman yang rumit.',a:false,e:'Pseudocode memakai bahasa sehari-hari yang mudah dipahami.'},
+  {t:'mcq',q:'Setelah menulis pseudocode, sebaiknya …',o:['Diuji dengan membayangkan langkahnya satu per satu','Langsung dianggap pasti benar','Dihapus','Disimpan tanpa dibaca'],a:0,e:'Menguji instruksi membantu menemukan langkah yang kurang.'}
+ ]},
+/* ---------- BAB 2 ---------- */
+{id:6,bab:2,icon:'📻',title:'Analog vs Digital',sub:'Dua jenis teknologi',
+ cards:[
+  {i:'⏱️',h:'Teknologi analog',p:'Bekerja <b>manual</b> atau secara fisik.',ex:'Jam jarum, surat lewat pos, koran cetak, radio/kaset, ular tangga papan'},
+  {i:'📱',h:'Teknologi digital',p:'Memakai <b>alat elektronik</b> untuk menyimpan, mengolah, dan mengirim teks, gambar, suara, video.',ex:'Ponsel, komputer, televisi, jam digital, aplikasi musik'}
+ ],
+ qs:[
+  {t:'sort',q:'Analog atau digital?',buckets:['⏱️ Analog','📱 Digital'],items:[['Jam dinding berjarum',0],['Jam digital',1],['Surat lewat kantor pos',0],['Pesan di ponsel',1],['Koran cetak',0],['Portal berita di internet',1],['Pemutar kaset',0],['Musik dari aplikasi',1]],e:'Analog = manual/fisik. Digital = elektronik.'},
+  {t:'match',q:'Pasangkan teknologi analog dengan versi digitalnya.',pairs:[['Ular tangga papan & dadu','Ular tangga di tablet'],['Radio atau kaset','Musik di aplikasi ponsel'],['Koran cetak','Portal berita digital']],e:'Kegiatannya sama, caranya berbeda.'},
+  {t:'mcq',q:'Teknologi digital bekerja menggunakan …',o:['Alat elektronik','Tenaga manual saja','Kertas dan tinta','Api'],a:0,e:'Contoh: komputer, ponsel, televisi.'},
+  {t:'tf',q:'Foto cetak di album adalah teknologi digital.',a:false,e:'Foto cetak itu analog. Foto di ponsel yang digital.'},
+  {t:'mcq',q:'Teknologi digital bisa menyimpan, mengolah, dan mengirim …',o:['Teks, gambar, suara, dan video','Hanya angka','Hanya kertas','Hanya suara'],a:0,e:'Semua bentuk informasi itu.'},
+  {t:'mcq',q:'Dulu surat butuh berhari-hari. Sekarang pesan sampai dalam hitungan detik berkat …',o:['Teknologi digital dan internet','Surat yang lebih ringan','Amplop yang lebih bagus','Petugas pos berlari'],a:0,e:'Digital membuat banyak hal lebih cepat dan praktis.'}
+ ]},
+{id:7,bab:2,icon:'🖥️',title:'Keras & Lunak',sub:'Hardware dan software',
+ cards:[
+  {i:'🖱️',h:'Perangkat keras (hardware)',p:'Bagian <b>fisik</b> yang bisa dilihat dan disentuh.',ex:'Layar, papan ketik, tetikus, CPU, printer, kamera'},
+  {i:'💾',h:'Perangkat lunak (software)',p:'Program atau aplikasi yang <b>tak bisa disentuh</b>, tapi memberi perintah ke perangkat keras.',ex:'Sistem operasi: Windows, Android. Aplikasi: Chrome, Word, Zoom'},
+  {i:'🧠',h:'Tubuh dan otak',p:'Keras seperti <b>tubuh</b>, lunak seperti <b>otak</b>. Harus bekerja sama, kalau hanya salah satu, komputer tidak bisa apa-apa.',ex:'CPU = bagian yang memproses semua informasi'}
+ ],
+ qs:[
+  {t:'sort',q:'Perangkat keras atau perangkat lunak?',buckets:['🖱️ Perangkat keras','💾 Perangkat lunak'],items:[['Layar',0],['Google Chrome',1],['Papan ketik',0],['Windows',1],['CPU',0],['WhatsApp',1],['Tetikus',0],['Android',1],['Printer',0],['Zoom',1]],e:'Bisa disentuh = keras. Program/aplikasi = lunak.'},
+  {t:'match',q:'Pasangkan perangkat keras dengan fungsinya.',pairs:[['Papan ketik','Untuk mengetik'],['Tetikus','Menggerakkan kursor'],['Layar','Melihat gambar dan teks'],['CPU','Memproses semua informasi']],e:'Setiap perangkat keras punya tugas sendiri.'},
+  {t:'mcq',q:'Program utama yang wajib ada di komputer atau ponsel disebut …',o:['Sistem operasi','Printer','Tetikus','Kamera'],a:0,e:'Contoh sistem operasi: Windows dan Android.'},
+  {t:'mcq',q:'Kalau komputer diibaratkan tubuh manusia, perangkat lunak seperti …',o:['Otak yang memberi perintah','Tangan','Kaki','Baju'],a:0,e:'Perangkat lunak memberi perintah, seperti otak.'},
+  {t:'tf',q:'Komputer bisa bekerja hanya dengan perangkat keras, tanpa perangkat lunak.',a:false,e:'Keduanya harus bekerja sama.'},
+  {t:'tf',q:'Perangkat lunak adalah bagian fisik yang bisa disentuh.',a:false,e:'Perangkat lunak berupa program/data, tidak bisa disentuh.'}
+ ]},
+{id:8,bab:2,icon:'⚙️',title:'Masukan-Proses-Luaran',sub:'Cara komputer bekerja',
+ cards:[
+  {i:'⚙️',h:'Input → Proses → Output',p:'<b>Masukan</b>: perintah/data dari kita.<br><b>Proses</b>: diolah perangkat lunak di CPU.<br><b>Luaran</b>: hasil yang bisa dilihat, didengar, atau dicetak.',ex:'⌨️ ketik “Koka” → 💻 diproses → 🖥️ muncul di layar'},
+  {i:'🙋',h:'Komputer menunggu perintah',p:'Komputer <b>tidak bisa berpikir sendiri</b>. Tanpa perintah, ia tidak tahu harus berbuat apa.',ex:'Tanpa masukan → tidak ada yang diproses → tidak ada luaran'}
+ ],
+ qs:[
+  {t:'mcq',q:'Alur kerja komputer yang benar adalah …',o:['Masukan → Proses → Luaran','Luaran → Masukan → Proses','Proses → Luaran → Masukan','Masukan → Luaran → Proses'],a:0,e:'Input, lalu proses, lalu output.'},
+  {t:'sort',q:'Masukan, proses, atau luaran?',buckets:['⌨️ Masukan','⚙️ Proses','🖥️ Luaran'],items:[['Menekan huruf di papan ketik',0],['Mengeklik tetikus',0],['Memilih video di YouTube',0],['CPU & aplikasi mengolah data',1],['Google Docs memproses ketikan',1],['Teks muncul di layar',2],['Video mulai diputar',2],['Hasil cetakan keluar dari printer',2]],e:'Masukan = yang kita beri. Proses = diolah. Luaran = hasilnya.'},
+  {t:'order',q:'Urutkan alur saat mengetik “Koka” di komputer.',items:['Kamu menekan huruf K-O-K-A (masukan)','Aplikasi & CPU memproses ketikan (proses)','Kata “Koka” muncul di layar (luaran)'],e:'Masukan → proses → luaran.'},
+  {t:'mcq',q:'Proses di komputer terjadi di dalam …',o:['CPU','Layar','Papan ketik','Pengeras suara'],a:0,e:'CPU bekerja seperti otak komputer.'},
+  {t:'mcq',q:'Kalau tidak ada masukan, komputer …',o:['Tidak tahu apa yang harus dilakukan','Bekerja sendiri','Tetap bisa mengetik','Mencetak otomatis'],a:0,e:'Komputer menunggu perintah dari kita.'},
+  {t:'tf',q:'Komputer bisa mengerjakan sesuatu tanpa perintah sama sekali.',a:false,e:'Komputer tidak berpikir sendiri, ia butuh masukan.'}
+ ]},
+{id:9,bab:2,icon:'🔐',title:'Info Pribadi Aman',sub:'Jaga data dirimu',
+ cards:[
+  {i:'🔐',h:'Informasi pribadi',p:'Nama lengkap, alamat rumah, nomor telepon, kata sandi = <b>kunci rumahmu</b>. Jaga baik-baik!',ex:'Hobi, makanan favorit, warna kesukaan lebih aman dibagikan'},
+  {i:'📸',h:'Kebocoran informasi',p:'Satu foto dengan seragam + nama sekolah + rumah bisa <b>membocorkan</b> siapa dan di mana kamu.',ex:'Orang asing bisa tahu sekolahmu dari satu foto'},
+  {i:'🛡️',h:'Tips aman',p:'• Cek <b>https://</b> dan gembok<br>• Jangan beri info ke orang asing<br>• Jangan klik tautan mencurigakan<br>• Kata sandi min. <b>8 karakter</b>, campur huruf besar-kecil, angka, simbol<br>• Ragu? <b>Tanya orang dewasa</b>',ex:'Hormati juga privasi orang lain'}
+ ],
+ qs:[
+  {t:'sort',q:'Rahasia atau aman dibagikan?',buckets:['🔒 Rahasia','😊 Aman'],items:[['Kata sandi',0],['Alamat rumah',0],['Nama lengkap',0],['Nomor telepon',0],['Hobi',1],['Makanan favorit',1],['Warna kesukaan',1]],e:'Nama lengkap, alamat, nomor telepon, dan kata sandi dijaga. Tetap hati-hati saat berbagi apa pun di internet.'},
+  {t:'mcq',q:'Orang tak dikenal di media sosial minta nomor teleponmu. Kamu …',o:['Tidak memberi dan cerita ke orang dewasa','Memberi karena ingin berteman','Memberi alamat rumah juga','Membalas dengan fotomu'],a:0,e:'Jangan beri informasi pribadi ke orang asing.'},
+  {t:'mcq',q:'Ada kuis seru yang meminta alamat rumah dan tanggal lahir. Kamu …',o:['Tidak ikut, itu informasi pribadi','Mengisi semuanya','Mengisi alamat saja','Mengajak semua teman'],a:0,e:'Kuis yang meminta data pribadi berisiko.'},
+  {t:'mcq',q:'Pesan dari nomor asing: “Klik tautan ini, hadiah gratis!” Kamu …',o:['Tidak klik, tanya orang dewasa','Klik cepat-cepat','Teruskan ke teman','Isi data diri'],a:0,e:'Tautan aneh bisa mengandung virus atau mencuri data.'},
+  {t:'sort',q:'Kata sandi kuat atau lemah?',buckets:['💪 Kuat','⚠️ Lemah'],items:[['S!ap4M4kan',0],['password',1],['bLjr@yuk2024',0],['andi1234',1],['M4kin5erU',0],['sayasukaikan',1]],e:'Kuat = campuran huruf besar-kecil, angka, simbol, bukan kata biasa.'},
+  {t:'mcq',q:'Situs yang lebih aman ditandai dengan …',o:['https:// dan gambar gembok','Banyak iklan','Hadiah gratis','Warna merah'],a:0,e:'Periksa https:// dan gembok sebelum membuka situs.'},
+  {t:'tf',q:'Kata sandi boleh dibagikan ke siapa saja yang memintanya.',a:false,e:'Kata sandi itu rahasia, jangan dibagikan ke siapa pun.'},
+  {t:'tf',q:'Sebelum mengunduh aplikasi atau gim baru, aku meminta izin orang tua atau guru.',a:true,e:'Betul, itu kebiasaan baik.'}
+ ]},
+{id:10,bab:0,icon:'🏆',title:'Tantangan Akhir',sub:'Campuran Bab 1 dan 2',
+ cards:[{i:'🏆',h:'Tantangan Akhir',p:'10 soal campuran dari Bab 1 dan 2. Punya 3 nyawa. Siap jadi <b>Detektif Komputasional</b>?',ex:'Semangat, Detektif!'}],
+ qs:null}
+];
+
+var FINAL_MATCH={t:'match',q:'Pasangkan istilah dengan artinya.',pairs:[['Dekomposisi','Memecah masalah besar jadi bagian kecil'],['Pengenalan pola','Melihat hal yang berulang'],['Abstraksi','Fokus pada hal penting'],['Algoritma','Langkah berurutan untuk menyelesaikan masalah']],e:'Empat cara berpikir komputasional.'};
+
+var KAMUS=[
+ ['Berpikir komputasional','Cara berpikir teratur, sistematis, dan logis untuk memecahkan masalah.',1],
+ ['Dekomposisi','Memecah masalah besar menjadi bagian-bagian kecil.',1],
+ ['Pengenalan pola','Kemampuan mengenali hal yang berulang, untuk bekerja lebih cepat dan memprediksi.',1],
+ ['Pola','Urutan atau bentuk yang berulang dan bisa dikenali.',1],
+ ['Abstraksi','Fokus pada informasi penting dan mengabaikan yang tidak relevan.',1],
+ ['Algoritma','Urutan langkah yang logis dan sistematis untuk menyelesaikan tugas atau masalah.',1],
+ ['Pseudocode','Cara menulis langkah-langkah seperti komputer, tetapi dengan bahasa sederhana.',1],
+ ['Instruksi','Perintah atau langkah yang harus diikuti untuk melakukan sesuatu.',1],
+ ['Metode 5 Mengapa','Bertanya “mengapa?” berulang kali sampai ketemu penyebab utama masalah.',1],
+ ['Teknologi analog','Teknologi yang bekerja secara manual/fisik, mis. jam jarum, radio, kamera film.',2],
+ ['Teknologi digital','Teknologi berbasis alat elektronik/komputer untuk menyimpan, mengolah, dan mengirim teks, gambar, suara, video.',2],
+ ['Perangkat keras (hardware)','Bagian fisik komputer yang bisa dilihat dan disentuh.',2],
+ ['Perangkat lunak (software)','Program atau aplikasi yang memberi perintah pada perangkat keras.',2],
+ ['Sistem operasi','Program utama yang wajib ada di komputer atau ponsel, mis. Windows dan Android.',2],
+ ['Aplikasi','Program dengan tugas khusus, mis. pengolah kata, peramban, video konferensi.',2],
+ ['CPU','Bagian komputer yang memproses semua informasi, seperti otaknya komputer.',2],
+ ['Masukan (input)','Perintah atau data yang kita berikan ke komputer.',2],
+ ['Proses','Pengolahan data masukan oleh perangkat lunak di dalam CPU.',2],
+ ['Luaran (output)','Hasil dari proses yang bisa dilihat, didengar, atau dicetak.',2],
+ ['Koding','Kegiatan menulis kode program untuk memberi perintah pada komputer.',2],
+ ['Informasi pribadi','Data tentang diri kita: nama lengkap, alamat, nomor telepon, foto pribadi.',2],
+ ['Kata sandi','Kode rahasia untuk melindungi akun dan data dari akses tanpa izin.',2],
+ ['Keamanan digital','Cara menjaga data dan informasi pribadi tetap aman di dunia digital.',2],
+ ['Kebocoran informasi pribadi','Informasi tentang diri kita menyebar tanpa izin, apalagi ke orang yang tidak dikenal.',2],
+ ['Pencurian identitas','Berpura-pura menjadi orang lain memakai datanya untuk hal yang merugikan.',2]
+];
+
+var RANKS=[{xp:0,t:'Penjelajah Baru',e:'🌱'},{xp:100,t:'Detektif Cilik',e:'🔍'},{xp:300,t:'Detektif Handal',e:'🕵️'},{xp:600,t:'Master Komputasional',e:'👑'}];
+function rankOf(xp){var r=RANKS[0];RANKS.forEach(function(x){if(xp>=x.xp)r=x});return r}
+
+var BADGES=[
+ {id:'first',e:'🎓',t:'Level pertama',f:function(p){return Object.keys(p.lv).length>=1}},
+ {id:'bab1',e:'🧩',t:'Bab 1 tamat',f:function(p){return [1,2,3,4,5].every(function(i){return p.lv[i]})}},
+ {id:'bab2',e:'💻',t:'Bab 2 tamat',f:function(p){return [6,7,8,9].every(function(i){return p.lv[i]})}},
+ {id:'star',e:'⭐',t:'3 bintang',f:function(p){return Object.keys(p.lv).some(function(k){return p.lv[k].stars>=3})}},
+ {id:'fire',e:'🔥',t:'Streak 3 hari',f:function(p){return (p.best||0)>=3}},
+ {id:'boss',e:'🏆',t:'Detektif Komputasional',f:function(p){return !!p.lv[10]}},
+ {id:'all3',e:'💎',t:'Semua 3 bintang',f:function(p){return [1,2,3,4,5,6,7,8,9,10].every(function(i){return p.lv[i]&&p.lv[i].stars>=3})}},
+ {id:'xp300',e:'🕵️',t:'300 XP',f:function(p){return p.xp>=300}},
+ {id:'asm',e:'📝',t:'Asesmen ≥ 80',f:function(p){return !!(p.asm&&p.asm.best>=80)}}
+];
+function earned(p){return BADGES.filter(function(b){return b.f(p)}).map(function(b){return b.id})}
+
+/* ================= STATE ================= */
+var DB;
+try{DB=JSON.parse(store.get('kka5_db')||'null')}catch(e){DB=null}
+if(!DB||typeof DB!=='object')DB={};
+DB.players=DB.players||{};DB.cur=DB.cur||null;
+if(DB.sound===undefined)DB.sound=true;
+DB.kelas=!!DB.kelas;
+function save(){store.set('kka5_db',JSON.stringify(DB))}
+function P(){return DB.players[DB.cur]}
+function newPlayer(n){return {name:n,xp:0,streak:0,last:'',best:0,lv:{}}}
+function curStreak(p){return (p.last===TODAY()||p.last===YEST())?p.streak:0}
+function touchStreak(p){
+  var t=TODAY();if(p.last===t)return;
+  p.streak=(p.last===YEST())?(p.streak||0)+1:1;p.last=t;p.best=Math.max(p.best||0,p.streak);
+}
+function totalStars(p){var s=0;Object.keys(p.lv).forEach(function(k){s+=p.lv[k].stars});return s}
+function unlocked(id,p){
+  if(id===1)return true;
+  if(id===10)return [1,2,3,4,5,6,7,8,9].every(function(i){return p.lv[i]});
+  return !!p.lv[id-1];
+}
+
+var view={name:'welcome'},run=null,qctx={};
+var app=$('#screen');
+
+/* ================= RENDER ================= */
+function go(n){view={name:n};render();window.scrollTo(0,0)}
+function stars(n,tot){var s='';for(var i=0;i<(tot||3);i++)s+=(i<n?'★':'<span class="off">★</span>');return s}
+
+function renderTop(){
+  var t=$('#top');
+  if(!DB.cur||!P()||view.name==='welcome'){t.innerHTML='';return}
+  var p=P();
+  t.innerHTML='<button class="chip who" data-a="who">'+rankOf(p.xp).e+' '+esc(p.name)+'</button>'+
+   '<span class="chip">⚡ '+p.xp+'</span>'+
+   '<span class="chip">🔥 '+curStreak(p)+'</span>'+
+   '<button class="chip" data-a="snd" aria-label="Suara">'+(DB.sound?'🔊':'🔇')+'</button>';
+}
+function render(){
+  document.documentElement.classList.toggle('kelas',DB.kelas);
+  renderTop();
+  var m={welcome:vWelcome,home:vHome,concept:vConcept,play:vPlay,result:vResult,kamus:vKamus,board:vBoard,asmintro:vAsmIntro,asm:vAsm,asmres:vAsmRes,asmrev:vAsmRev};
+  m[view.name]();
+}
+
+var CREDIT='<p class="credit">Dibuat oleh: <b>Angger Pangestu</b></p>';
+/* ---- welcome ---- */
+function vWelcome(){
+  var names=Object.keys(DB.players);
+  app.innerHTML='<div class="card"><div class="hero"><div class="koka">🤖</div><div><h1 style="font-size:1.3rem">Halo, Detektif!</h1><div class="muted">Aku Koka. Yuk, kuasai berpikir komputasional dan dunia digital lewat latihan seru.</div></div></div></div>'+
+   '<div class="card"><b>Siapa namamu?</b><input type="text" id="nm" maxlength="16" placeholder="Tulis namamu" autocomplete="off">'+
+   '<button class="primary" data-a="begin">Mulai petualangan 🚀</button></div>'+
+   (names.length?'<div class="card"><b>Pemain di perangkat ini</b><div class="plist">'+names.map(function(n){
+     var p=DB.players[n];
+     return '<div class="pl"><button class="btn" data-a="pl" data-n="'+esc(n)+'">'+rankOf(p.xp).e+' '+esc(n)+' <span class="muted">⚡'+p.xp+' · ⭐'+totalStars(p)+'</span></button><button class="btn del" data-a="del" data-n="'+esc(n)+'" aria-label="Hapus">🗑️</button></div>';
+   }).join('')+'</div></div>':'')+
+   '<p class="muted" style="text-align:center">Kemajuan tersimpan di perangkat ini.</p>'+CREDIT;
+}
+
+/* ---- home ---- */
+function nodeHTML(l,p){
+  var lock=!unlocked(l.id,p),d=p.lv[l.id],done=!!d;
+  var nxt=!lock&&!done;
+  return '<button class="node '+(l.id===10?'boss ':'')+(lock?'lock ':'')+(done?'done ':'')+(nxt&&l.id!==10?'next':'')+'" data-a="start" data-id="'+l.id+'" '+(lock?'disabled':'')+'>'+
+   '<span class="ni">'+(lock?'🔒':l.icon)+'</span><span class="nt"><b>'+(l.id<10?l.id+'. ':'')+esc(l.title)+'</b><small>'+esc(l.sub)+'</small></span>'+
+   '<span class="ns">'+(done?stars(d.stars):(lock?'':'<span class="off">★★★</span>'))+'</span></button>';
+}
+function vHome(){
+  var p=P(),rk=rankOf(p.xp),nx=RANKS[RANKS.indexOf(rk)+1];
+  var pct=nx?Math.round((p.xp-rk.xp)/(nx.xp-rk.xp)*100):100;
+  var st=curStreak(p),en=earned(p);
+  var h='<div class="card"><div class="hero"><div class="koka">🤖</div><div style="flex:1"><h2 style="font-size:1.15rem">Halo, '+esc(p.name)+'!</h2><div class="muted">'+rk.e+' '+rk.t+(nx?' · '+(nx.xp-p.xp)+' XP lagi ke '+nx.t:' · peringkat tertinggi')+'</div></div></div>'+
+   '<div class="prog"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="muted" style="margin-top:8px">🔥 '+(st?st+' hari beruntun':'Belum ada streak')+(p.last===TODAY()?' · hari ini sudah main ✅':' · main hari ini untuk menjaga apinya!')+'</div></div>';
+  h+='<button class="node asm" data-a="asmintro"><span class="ni">📝</span><span class="nt"><b>Latihan Asesmen Sumatif</b><small>30 soal pilihan ganda bergambar · buka kapan saja</small></span><span class="ns">'+(p.asm?'🏅 '+p.asm.best:'')+'</span></button>';
+  h+='<div class="sec">📘 Bab 1 · Berpikir Komputasional</div>';
+  LV.filter(function(l){return l.bab===1}).forEach(function(l){h+=nodeHTML(l,p)});
+  h+='<div class="sec">📗 Bab 2 · Teknologi Digital</div>';
+  LV.filter(function(l){return l.bab===2}).forEach(function(l){h+=nodeHTML(l,p)});
+  h+='<div class="sec">🎖️ Boss</div>'+nodeHTML(LV[9],p);
+  h+='<div class="sec">🏅 Lencana ('+en.length+'/'+BADGES.length+')</div><div class="card"><div class="badges">'+BADGES.map(function(b){return '<div class="bdg '+(en.indexOf(b.id)>-1?'on':'')+'"><i>'+b.e+'</i>'+esc(b.t)+'</div>'}).join('')+'</div></div>';
+  h+='<div class="row"><button class="btn" data-a="kamus">📖 Kamus Istilah</button><button class="btn" data-a="board">🏫 Papan Skor</button></div>'+
+   '<div class="row" style="margin-top:8px"><button class="btn" data-a="kelas">'+(DB.kelas?'✅ Mode Kelas aktif':'👩‍🏫 Mode Kelas')+'</button></div>'+
+   '<p class="muted" style="text-align:center;margin-top:14px">Mode Kelas: huruf lebih besar dan ada ajakan diskusi tiap soal.</p>'+CREDIT;
+  app.innerHTML=h;
+}
+
+/* ---- concept ---- */
+function vConcept(){
+  var c=run.L.cards[run.card],n=run.L.cards.length,last=run.card===n-1;
+  app.innerHTML='<div class="qhead"><button class="x" data-a="home">✕</button><div class="muted" style="flex:1;font-weight:700">Level '+(run.id<10?run.id+' · ':'')+esc(run.L.title)+'</div></div>'+
+   '<div class="card"><div class="cbig">'+c.i+'</div><div class="cH">'+esc(c.h)+'</div><div class="cP">'+c.p+'</div><div class="ex">'+c.ex+'</div>'+
+   '<div class="dots">'+run.L.cards.map(function(_,i){return '<i class="'+(i===run.card?'on':'')+'"></i>'}).join('')+'</div></div>'+
+   '<button class="primary '+(last?'ok':'')+'" data-a="'+(last?'cgo':'cnext')+'">'+(last?'Mulai latihan 🚀':'Lanjut ➜')+'</button>'+
+   (last?'':'<button class="primary ghost" data-a="cgo">Lewati, langsung latihan</button>');
+}
+
+/* ---- play ---- */
+function head(q){
+  return '<div class="qtype">'+(q.lbl||LBL[q.t])+'</div><h2 class="q">'+esc(q.q)+'</h2>'+
+   (q.ctx?'<p class="ctx">'+esc(q.ctx)+'</p>':'')+
+   (q.seq?'<div class="seq">'+q.seq.map(function(s){return '<span class="'+(s==='❓'?'qm':'')+'">'+esc(s)+'</span>'}).join('')+'</div>':'');
+}
+function hudHTML(){
+  return '<div class="qhead"><button class="x" data-a="home">✕</button><div class="bar"><i id="pb" style="width:'+(run.i/run.qs.length*100)+'%"></i></div><div class="hearts" id="hr">'+hearts()+'</div></div><div class="combo" id="cb">'+combo()+'</div>';
+}
+function hearts(){return '❤️'.repeat(Math.max(run.hearts,0))+'🖤'.repeat(3-Math.max(run.hearts,0))}
+function combo(){return run.combo>=2?'🔥 Kombo x'+run.combo:'&nbsp;'}
+function vPlay(){
+  var q=run.qs[run.i];
+  app.innerHTML=hudHTML()+'<div class="qbox" id="qb"></div><div id="fb"></div>';
+  qctx={done:false};
+  ({mcq:qMcq,tf:qTf,order:qOrder,sort:qSort,match:qMatch})[q.t](q);
+}
+function qb(h){$('#qb').innerHTML=h}
+
+/* mcq */
+function qMcq(q){
+  var opts=shuffle(q.o.map(function(t,i){return {t:t,ok:i===q.a}}));
+  qctx.opts=opts;
+  qb(head(q)+'<div class="opts'+(q.seq&&q.o.every(function(o){return o.length<=3})?' grid':'')+'">'+opts.map(function(o,i){return '<button class="opt" data-a="opt" data-i="'+i+'">'+esc(o.t)+'</button>'}).join('')+'</div>');
+}
+function onOpt(i){
+  if(qctx.done)return;qctx.done=true;
+  var q=run.qs[run.i],btns=document.querySelectorAll('.opt');
+  qctx.opts.forEach(function(o,k){btns[k].disabled=true;if(o.ok)btns[k].classList.add('ok')});
+  var ok=qctx.opts[i].ok;if(!ok)btns[i].classList.add('bad');
+  finish(ok?'perfect':'bad',q.e);
+}
+/* tf */
+function qTf(q){
+  qb(head(q)+'<div class="tfrow"><button class="opt" data-a="tf" data-v="1">✅ Benar</button><button class="opt" data-a="tf" data-v="0">❌ Salah</button></div>');
+}
+function onTf(v){
+  if(qctx.done)return;qctx.done=true;
+  var q=run.qs[run.i],btns=document.querySelectorAll('.opt');
+  btns.forEach(function(b){b.disabled=true});
+  var ans=v===1,ok=ans===q.a;
+  btns[q.a?0:1].classList.add('ok');if(!ok)btns[ans?0:1].classList.add('bad');
+  finish(ok?'perfect':'bad',q.e);
+}
+/* order */
+function qOrder(q){
+  var avail=shuffle(q.items.map(function(_,i){return i}));
+  if(avail.every(function(v,k){return v===k}))avail.reverse();
+  qctx.avail=avail;qctx.ans=[];drawOrder();
+}
+function drawOrder(res){
+  var q=run.qs[run.i],n=q.items.length,a=qctx.ans,sl='';
+  for(var k=0;k<n;k++){
+    if(k<a.length){sl+='<button class="tile '+(res?(a[k]===k?'ok':'bad'):'')+'" data-a="unpick" data-k="'+k+'" '+(res?'disabled':'')+'><b>'+(k+1)+'</b>'+esc(q.items[a[k]])+'</button>'}
+    else sl+='<div class="slot">Langkah '+(k+1)+'</div>';
+  }
+  qb(head(q)+'<div class="muted" style="margin:-2px 0 8px">Ketuk kartu sesuai urutan. Ketuk lagi untuk melepas.</div><div class="slots">'+sl+'</div>'+
+   (res?'':'<div class="pool">'+qctx.avail.map(function(id){return '<button class="tile" data-a="pick" data-id="'+id+'">'+esc(q.items[id])+'</button>'}).join('')+'</div>'+
+   '<button class="primary" data-a="check" '+(a.length<n?'disabled':'')+'>Periksa ✔</button>'));
+}
+function onPick(id){
+  if(qctx.done)return;
+  qctx.avail=qctx.avail.filter(function(x){return x!==id});qctx.ans.push(id);drawOrder();
+}
+function onUnpick(k){
+  if(qctx.done)return;
+  var id=qctx.ans[k];qctx.ans.splice(k,1);qctx.avail.push(id);drawOrder();
+}
+function onCheck(){
+  if(qctx.done)return;
+  var q=run.qs[run.i];
+  if(qctx.ans.length<q.items.length)return;
+  qctx.done=true;
+  var ok=qctx.ans.every(function(id,k){return id===k});
+  drawOrder(true);
+  var ex=q.e;
+  if(!ok)ex+='<ol>'+q.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>';
+  finish(ok?'perfect':'bad',ex,true);
+}
+/* sort */
+function qSort(q){
+  qctx.queue=shuffle(q.items);qctx.idx=0;qctx.mist=0;qctx.cnt=q.buckets.map(function(){return 0});drawSort();
+}
+function drawSort(){
+  var q=run.qs[run.i],cur=qctx.queue[qctx.idx];
+  qb(head(q)+'<div class="muted" style="text-align:center">'+(qctx.idx+1)+' / '+qctx.queue.length+' · ketuk kelompok yang tepat</div>'+
+   '<div class="sortcard" id="sc">'+esc(cur[0])+'</div>'+
+   '<div class="bks" style="grid-template-columns:repeat('+q.buckets.length+',1fr)">'+q.buckets.map(function(b,i){return '<button class="bk" data-a="bk" data-i="'+i+'">'+esc(b)+'<small>'+qctx.cnt[i]+'</small></button>'}).join('')+'</div>'+
+   '<div class="hint" id="hint"></div>');
+}
+function onBk(i){
+  if(qctx.done)return;
+  var q=run.qs[run.i],cur=qctx.queue[qctx.idx];
+  if(cur[1]===i){
+    qctx.cnt[i]++;qctx.idx++;beep(760,.08);
+    if(qctx.idx>=qctx.queue.length){
+      qctx.done=true;
+      qb(head(q)+'<div class="bks" style="grid-template-columns:repeat('+q.buckets.length+',1fr)">'+q.buckets.map(function(b,k){return '<div class="bk pop">'+esc(b)+'<small>'+qctx.cnt[k]+' item</small></div>'}).join('')+'</div>');
+      finish(qctx.mist===0?'perfect':(qctx.mist===1?'partial':'bad'),q.e);
+    }else{
+      drawSort();var b=document.querySelectorAll('.bk')[i];if(b)b.classList.add('pop');
+    }
+  }else{
+    qctx.mist++;vib(60);beep(190,.15,'square',.04);
+    var sc=$('#sc');sc.classList.remove('shake');void sc.offsetWidth;sc.classList.add('shake');
+    $('#hint').textContent='Belum tepat, coba kelompok lain 🤔';
+  }
+}
+/* match */
+function qMatch(q){
+  var L=q.pairs.map(function(p,i){return {id:i,t:p[0]}});
+  var R=shuffle(q.pairs.map(function(p,i){return {id:i,t:p[1]}}));
+  qctx.L=L;qctx.R=R;qctx.sel=null;qctx.done_=[];qctx.mist=0;drawMatch();
+}
+function drawMatch(){
+  var q=run.qs[run.i],h='';
+  for(var k=0;k<qctx.L.length;k++){
+    var l=qctx.L[k],r=qctx.R[k],ld=qctx.done_.indexOf(l.id)>-1,rd=qctx.done_.indexOf(r.id)>-1;
+    h+='<button class="ml '+(ld?'ok':'')+(qctx.sel===l.id?' sel':'')+'" data-a="ml" data-id="'+l.id+'" '+(ld?'disabled':'')+'>'+esc(l.t)+'</button>'+
+       '<button class="mr '+(rd?'ok':'')+'" data-a="mr" data-id="'+r.id+'" '+(rd?'disabled':'')+'>'+esc(r.t)+'</button>';
+  }
+  qb(head(q)+'<div class="muted" style="margin:-2px 0 8px;text-align:center">Ketuk kiri, lalu ketuk pasangannya di kanan.</div><div class="mt">'+h+'</div><div class="hint" id="hint"></div>');
+}
+function onMl(id){if(qctx.done)return;qctx.sel=id;drawMatch()}
+function onMr(id,el){
+  if(qctx.done)return;
+  var q=run.qs[run.i];
+  if(qctx.sel===null){$('#hint').textContent='Pilih dulu salah satu di kolom kiri 👈';return}
+  if(qctx.sel===id){
+    qctx.done_.push(id);qctx.sel=null;beep(760,.08);
+    if(qctx.done_.length===q.pairs.length){
+      qctx.done=true;drawMatch();
+      finish(qctx.mist===0?'perfect':(qctx.mist<=2?'partial':'bad'),q.e);
+    }else drawMatch();
+  }else{
+    qctx.mist++;qctx.sel=null;vib(60);beep(190,.15,'square',.04);
+    drawMatch();
+    var rs=document.querySelectorAll('.mr');
+    for(var k=0;k<rs.length;k++){if(+rs[k].dataset.id===id){rs[k].classList.add('shake','bad')}}
+    $('#hint').textContent='Belum cocok, coba lagi 🤔';
+  }
+}
+
+/* finish question */
+var GOOD=['Mantap!','Keren!','Tepat sekali!','Hebat!','Pintar!'];
+var KOKA_OK=['Aku bangga padamu!','Detektif sejati!','Terus lanjut, ya!','Otakmu encer!'];
+var KOKA_BAD=['Tidak apa-apa, dari salah kita belajar.','Baca penjelasannya, lalu coba lagi nanti.','Koka juga pernah gagal kok!'];
+function finish(res,ex,html){
+  var title,msg,gain=0;
+  if(res==='perfect'){
+    run.combo++;run.right++;gain=10+(run.combo>=3?5:0);run.xp+=gain;sfx.ok();title=pick(GOOD)+' +'+gain+' XP';msg=pick(KOKA_OK);
+  }else if(res==='partial'){
+    run.combo=0;gain=5;run.xp+=gain;sfx.ok();title='Hampir sempurna! +5 XP';msg='Sedikit lagi, kamu pasti bisa.';
+  }else{
+    run.combo=0;run.hearts--;sfx.bad();vib(120);title='Belum tepat 💔';msg=pick(KOKA_BAD);
+  }
+  var dead=run.hearts<=0,last=run.i+1>=run.qs.length;
+  var hr=$('#hr'),cb=$('#cb');if(hr)hr.innerHTML=hearts();if(cb)cb.innerHTML=combo();
+  var pb=$('#pb');if(pb)pb.style.width=((run.i+1)/run.qs.length*100)+'%';
+  $('#fb').innerHTML='<div class="fb '+res+'"><div class="kk">🤖 '+msg+'</div><h3>'+title+'</h3><p>'+(html?ex:esc(ex))+'</p>'+
+   (DB.kelas?'<p class="disc">💬 Jelaskan alasanmu ke teman sebangku!</p>':'')+
+   '<button class="primary '+(res==='bad'?'':'ok')+'" data-a="next">'+((dead||last)?'Lihat hasil 🏁':'Lanjut ➜')+'</button></div>';
+  var f=$('#fb');if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+/* ---- result ---- */
+function startLevel(id){
+  var L=LV.filter(function(l){return l.id===id})[0];
+  var qs;
+  if(id===10){qs=shuffle(LV.filter(function(l){return l.id<10}).map(function(l){return pick(l.qs)}));qs.push(FINAL_MATCH)}
+  else qs=L.qs;
+  run={id:id,L:L,qs:qs,i:0,hearts:3,combo:0,xp:0,right:0,card:0};
+  go('concept');
+}
+function endRun(){
+  var p=P(),win=run.hearts>0,before=earned(p),stars_=Math.max(run.hearts,0),bonus=0,gain=0;
+  if(win){
+    bonus=stars_*10;gain=run.xp+bonus;
+    var old=p.lv[run.id];
+    p.lv[run.id]={stars:Math.max(stars_,old?old.stars:0)};
+  }else gain=Math.round(run.xp/2);
+  p.xp+=gain;touchStreak(p);save();
+  var nb=earned(p).filter(function(b){return before.indexOf(b)<0});
+  run.res={win:win,stars:stars_,gain:gain,bonus:bonus,nb:nb};
+  if(win){sfx.win();confetti()}else sfx.bad();
+  go('result');
+}
+function vResult(){
+  var r=run.res,p=P(),nextId=run.id<10?run.id+1:null;
+  var badges=r.nb.map(function(id){var b=BADGES.filter(function(x){return x.id===id})[0];return '<span class="chip">'+b.e+' '+esc(b.t)+'</span>'}).join(' ');
+  var h='<div class="card res">';
+  if(r.win){
+    h+='<div class="cbig">'+(run.id===10?'🏆':'🎉')+'</div><h2>'+(run.id===10?'Kamu Detektif Komputasional!':'Level selesai!')+'</h2><div class="bigstars">'+stars(r.stars)+'</div>';
+  }else{
+    h+='<div class="cbig">💔</div><h2>Nyawa habis!</h2><p class="muted">Tenang, baca kartu konsep lagi lalu coba ulang. Kamu pasti bisa!</p>';
+  }
+  h+='<div class="stat"><div><small>XP didapat</small>⚡ +'+r.gain+'</div><div><small>Benar</small>'+run.right+' / '+run.qs.length+'</div><div><small>Total XP</small>'+p.xp+'</div></div>';
+  if(r.win&&r.bonus)h+='<p class="muted">Termasuk bonus bintang +'+r.bonus+' XP</p>';
+  if(badges)h+='<p><b>Lencana baru!</b></p><div class="row" style="justify-content:center">'+badges+'</div>';
+  h+='</div>';
+  if(r.win&&nextId&&unlocked(nextId,p))h+='<button class="primary ok" data-a="start" data-id="'+nextId+'">Level berikutnya ➜</button>';
+  h+='<button class="primary '+(r.win?'ghost':'')+'" data-a="start" data-id="'+run.id+'">'+(r.win?'Ulangi untuk bintang lebih banyak':'Coba lagi 💪')+'</button>';
+  h+='<button class="primary ghost" data-a="home">🗺️ Kembali ke peta</button>';
+  app.innerHTML=h;
+}
+
+/* ---- kamus ---- */
+function kamusList(q){
+  q=(q||'').toLowerCase();
+  return KAMUS.filter(function(k){return !q||k[0].toLowerCase().indexOf(q)>-1||k[1].toLowerCase().indexOf(q)>-1}).map(function(k){
+    return '<div class="term"><b>'+esc(k[0])+'</b><small>Bab '+k[2]+'</small><div>'+esc(k[1])+'</div></div>';
+  }).join('')||'<p class="muted">Istilah tidak ditemukan.</p>';
+}
+function vKamus(){
+  app.innerHTML='<div class="qhead"><button class="x" data-a="home">←</button><h2 style="font-size:1.15rem">📖 Kamus Istilah</h2></div>'+
+   '<input type="text" id="kq" placeholder="Cari istilah…" autocomplete="off"><div class="card" id="kl">'+kamusList('')+'</div>';
+}
+/* ---- papan skor ---- */
+function vBoard(){
+  var arr=Object.keys(DB.players).map(function(n){return DB.players[n]}).sort(function(a,b){return b.xp-a.xp});
+  app.innerHTML='<div class="qhead"><button class="x" data-a="home">←</button><h2 style="font-size:1.15rem">🏫 Papan Skor</h2></div>'+
+   '<div class="card">'+(arr.length?arr.map(function(p,i){
+     return '<div class="lb"><span class="n">'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1))+'</span><span class="nm">'+rankOf(p.xp).e+' '+esc(p.name)+'</span><span>⭐'+totalStars(p)+' · ⚡'+p.xp+'</span></div>';
+   }).join(''):'<p class="muted">Belum ada pemain.</p>')+'</div>'+
+   '<p class="muted" style="text-align:center">Papan skor hanya berisi pemain yang memakai perangkat ini. Gantian pakai HP? Pilih “Ganti pemain” di pojok kiri atas.</p>';
+}
+
+/* ================= ASESMEN SUMATIF ================= */
+function sv(w,h,inner,label){return '<svg class="aimg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(label)+'" font-family="system-ui,sans-serif">'+inner+'</svg>'}
+var CL={red:'#e8456b',blue:'#3b82f6',green:'#1fae6f',yellow:'#ffb703'};
+function sh(t,c,cx,cy){
+  var f=CL[c];
+  if(t==='c')return '<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="'+f+'"/>';
+  if(t==='s')return '<rect x="'+(cx-15)+'" y="'+(cy-15)+'" width="30" height="30" rx="3" fill="'+f+'"/>';
+  return '<polygon points="'+cx+','+(cy-18)+' '+(cx+18)+','+(cy+14)+' '+(cx-18)+','+(cy+14)+'" fill="'+f+'"/>';
+}
+function seqImg(items,label){
+  var n=items.length,cw=50,g='';
+  items.forEach(function(it,i){
+    var x=4+i*cw,cx=x+22;
+    if(it.q){g+='<rect x="'+x+'" y="4" width="44" height="52" rx="12" fill="#ffb703"/><text class="w" x="'+cx+'" y="40" text-anchor="middle" font-size="28" font-weight="800">?</text>'}
+    else{
+      g+='<rect x="'+x+'" y="4" width="44" height="52" rx="12" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/>';
+      g+=it.x!==undefined?'<text x="'+cx+'" y="38" text-anchor="middle" font-size="20" font-weight="800">'+it.x+'</text>':sh(it.s,it.c,cx,30);
+    }
+  });
+  return sv(n*cw+8,60,g,label);
+}
+function box(x,y,w,h,t,col,fs){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+col+'"/><text class="w" x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="'+(fs||12)+'" font-weight="700">'+t+'</text>'}
+function badge(x,y,t){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#e8456b"/><text class="w" x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="13" font-weight="800">'+t+'</text>'}
+function hand(cx,cy,deg,L,wd){var a=deg*Math.PI/180;return '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+L*Math.sin(a)).toFixed(1)+'" y2="'+(cy-L*Math.cos(a)).toFixed(1)+'" stroke-width="'+wd+'" stroke-linecap="round" style="stroke:var(--ink)"/>'}
+
+var IMG={
+ dek:function(){return sv(330,134,'<path d="M165 46V64M55 64H275M55 64V84M165 64V84M275 64V84" stroke="#9aa3d0" stroke-width="2" fill="none"/>'+box(95,6,140,40,'Bereskan kamar','#5b5bf0',13)+box(5,84,100,40,'Menyapu lantai','#1fae6f',11)+box(115,84,100,40,'Merapikan meja','#1fae6f',11)+box(225,84,100,40,'Menyusun buku','#1fae6f',11),'Diagram: masalah Bereskan kamar dipecah menjadi menyapu lantai, merapikan meja, dan menyusun buku')},
+ peta:function(){return sv(330,170,'<rect x="6" y="6" width="318" height="158" rx="12" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/>'+box(20,20,110,50,'Ruang kelas','#3b82f6',13)+box(200,20,110,50,'Kantin','#e29a00',13)+box(20,100,290,50,'Lapangan','#1fae6f',13)+'<path d="M130 45H200M75 70V100" stroke="#9aa3d0" stroke-width="3" stroke-dasharray="5 5" fill="none"/>','Peta sekolah sederhana berisi ruang kelas, kantin, dan lapangan')},
+ jam:function(){
+  var g='<circle cx="85" cy="72" r="58" style="fill:var(--card);stroke:var(--ink)" stroke-width="3"/>';
+  for(var i=0;i<12;i++){var a=i*30*Math.PI/180;g+='<line x1="'+(85+49*Math.sin(a)).toFixed(1)+'" y1="'+(72-49*Math.cos(a)).toFixed(1)+'" x2="'+(85+55*Math.sin(a)).toFixed(1)+'" y2="'+(72-55*Math.cos(a)).toFixed(1)+'" stroke-width="3" style="stroke:var(--ink)"/>'}
+  g+=hand(85,72,305,32,5)+hand(85,72,60,46,3)+'<circle cx="85" cy="72" r="4" fill="#e8456b"/>';
+  g+='<rect x="180" y="42" width="130" height="60" rx="10" fill="#1f2540"/><text x="245" y="85" text-anchor="middle" font-size="34" font-family="monospace" font-weight="700" style="fill:#4ade80">10:10</text>';
+  g+=badge(85,152,'A')+badge(245,152,'B');
+  return sv(330,168,g,'Gambar jam A berjarum dan jam B berupa angka di layar elektronik');
+ },
+ bagian:function(){
+  var g='<rect x="30" y="10" width="130" height="82" rx="8" fill="#2b3252"/><rect x="38" y="18" width="114" height="66" rx="3" fill="#7dd3fc"/><rect x="85" y="92" width="20" height="12" fill="#2b3252"/><rect x="65" y="104" width="60" height="7" rx="3" fill="#2b3252"/>';
+  g+='<rect x="30" y="122" width="140" height="36" rx="6" fill="#cfd5f0"/>';
+  for(var r=0;r<3;r++)for(var c=0;c<12;c++)g+='<rect x="'+(35+c*11.4).toFixed(1)+'" y="'+(126+r*10)+'" width="8" height="7" rx="1.5" fill="#fff"/>';
+  g+='<ellipse cx="255" cy="125" rx="22" ry="32" fill="#cfd5f0"/><line x1="255" y1="93" x2="255" y2="122" stroke="#9aa3d0" stroke-width="2"/><line x1="233" y1="122" x2="277" y2="122" stroke="#9aa3d0" stroke-width="2"/>';
+  g+=badge(172,22,'A')+badge(190,140,'B')+badge(255,88,'C');
+  return sv(330,168,g,'Gambar komputer: A layar, B papan ketik, C tetikus');
+ },
+ ipo:function(){
+  var g='<text class="m" x="45" y="18" text-anchor="middle" font-size="12" font-weight="800">MASUKAN</text><text class="m" x="285" y="18" text-anchor="middle" font-size="12" font-weight="800">LUARAN</text>';
+  g+='<rect x="10" y="26" width="70" height="70" rx="14" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/><text x="45" y="72" text-anchor="middle" font-size="34">⌨️</text>';
+  g+='<rect x="130" y="26" width="70" height="70" rx="14" fill="#ffb703"/><text class="w" x="165" y="76" text-anchor="middle" font-size="40" font-weight="800">?</text>';
+  g+='<rect x="250" y="26" width="70" height="70" rx="14" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/><text x="285" y="72" text-anchor="middle" font-size="34">🖥️</text>';
+  g+='<path d="M84 61H120M204 61H240" stroke="#5b5bf0" stroke-width="4" fill="none"/><polygon points="126,61 116,54 116,68" fill="#5b5bf0"/><polygon points="246,61 236,54 236,68" fill="#5b5bf0"/>';
+  g+='<text class="m" x="165" y="120" text-anchor="middle" font-size="12">Alur kerja komputer</text>';
+  return sv(330,130,g,'Alur komputer: masukan berupa papan ketik, kotak tengah bertanda tanya, luaran berupa layar');
+ },
+ url:function(){
+  var g=badge(16,40,'A').replace('#e8456b','#5b5bf0')+'<rect x="34" y="22" width="290" height="36" rx="18" style="fill:var(--card)" stroke="#1fae6f" stroke-width="3"/><text x="50" y="45" font-size="12.5">🔒 https://belajar.sekolah.sch.id</text>';
+  g+=badge(16,110,'B').replace('#e8456b','#5b5bf0')+'<rect x="34" y="92" width="290" height="36" rx="18" style="fill:var(--card)" stroke="#e8456b" stroke-width="3"/><text x="50" y="115" font-size="12.5">⚠️ http://hadiah-gratis.biz</text>';
+  return sv(330,150,g,'Dua alamat situs. A diawali https dengan gambar gembok. B diawali http dengan tanda peringatan');
+ },
+ pesan:function(){
+  var g='<text class="m" x="20" y="22" font-size="12">Pesan dari nomor tidak dikenal</text><rect x="14" y="32" width="302" height="104" rx="16" fill="#e8ebff"/>';
+  g+='<text x="28" y="62" font-size="13" font-weight="800" style="fill:#1f2540">🎉 SELAMAT! Kamu menang HP gratis!</text><text x="28" y="86" font-size="13" style="fill:#1f2540">Klik tautan ini sekarang juga:</text><text x="28" y="112" font-size="13" text-decoration="underline" style="fill:#2563eb">tautan-aneh.example/hadiah</text>';
+  return sv(330,148,g,'Pesan dari nomor tidak dikenal berisi hadiah gratis dan tautan mencurigakan');
+ },
+ foto:function(){
+  var g='<rect x="50" y="8" width="230" height="140" rx="12" fill="#bfe3ff"/><rect x="50" y="116" width="230" height="32" fill="#86d19b"/><rect x="180" y="30" width="86" height="40" rx="6" fill="#fff" stroke="#9aa3d0" stroke-width="2"/><text x="223" y="54" text-anchor="middle" font-size="12" font-weight="800" style="fill:#1f2540">SD CONTOH</text><text x="120" y="122" text-anchor="middle" font-size="74">🧒</text><text class="m" x="165" y="170" text-anchor="middle" font-size="12">📸 Foto siap diunggah</text>';
+  return sv(330,180,g,'Foto seorang anak berseragam di depan papan nama sekolah');
+ },
+ pseudo:function(){
+  var g='<rect x="20" y="6" width="290" height="168" rx="12" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/><rect x="30" y="76" width="270" height="26" rx="6" fill="#fff3c4"/>';
+  var ln=[['Mulai',34],['1. Ambil gelas',64],['3. Masukkan teh ke dalam gelas',124],['Selesai',154]];
+  ln.forEach(function(l){g+='<text x="40" y="'+l[1]+'" font-size="14" font-family="monospace" font-weight="700">'+l[0]+'</text>'});
+  g+='<text x="40" y="94" font-size="14" font-family="monospace" font-weight="700" style="fill:#1f2540">2. ________ ?</text>';
+  return sv(330,180,g,'Kartu pseudocode membuat teh dengan langkah nomor 2 yang kosong');
+ }
+};
+
+/* Opsi pertama = jawaban benar (diacak saat dikerjakan). bab: 1 atau 2 */
+var ASM=[
+{bab:1,q:'Memecah masalah besar menjadi bagian-bagian kecil disebut …',o:['Dekomposisi','Abstraksi','Pseudocode','Perangkat lunak'],e:'Dekomposisi = memecah masalah besar menjadi bagian kecil.'},
+{bab:1,img:IMG.dek(),q:'Perhatikan gambar. Masalah “Bereskan kamar” dipecah menjadi tiga tugas kecil. Cara berpikir ini disebut …',o:['Dekomposisi','Pengenalan pola','Abstraksi','Algoritma'],e:'Masalah besar dipecah jadi bagian kecil, itulah dekomposisi.'},
+{bab:1,q:'Rafi ingin membuat jus jeruk tetapi bingung memulainya. Pemecahan masalah yang tepat adalah …',o:['Memecahnya: cuci, belah, peras, tuang, aduk','Memeras jeruk sambil menebak-nebak','Menunggu sampai ada yang membantu','Berhenti karena terlalu rumit'],e:'Pecah menjadi langkah kecil lalu kerjakan satu per satu.'},
+{bab:1,img:seqImg([{s:'c',c:'red'},{s:'c',c:'blue'},{s:'c',c:'red'},{s:'c',c:'blue'},{q:1}],'Pola lingkaran merah, biru, merah, biru, lalu tanda tanya'),q:'Lingkaran apa yang berikutnya pada pola di gambar?',o:['Merah','Biru','Hijau','Kuning'],e:'Merah dan biru berulang bergantian, jadi berikutnya merah.'},
+{bab:1,img:seqImg([{s:'c',c:'red'},{s:'s',c:'blue'},{s:'t',c:'green'},{s:'c',c:'red'},{s:'s',c:'blue'},{q:1}],'Pola lingkaran, persegi, segitiga, lingkaran, persegi, lalu tanda tanya'),q:'Bentuk apa yang berikutnya?',o:['Segitiga hijau','Lingkaran merah','Persegi biru','Bintang kuning'],e:'Urutan lingkaran, persegi, segitiga terus berulang.'},
+{bab:1,img:seqImg([{x:'5'},{x:'10'},{x:'15'},{x:'20'},{q:1}],'Deret bilangan 5, 10, 15, 20, tanda tanya'),q:'Bilangan berikutnya pada pola di gambar adalah …',o:['25','24','30','35'],e:'Selalu bertambah 5, jadi 20 + 5 = 25.'},
+{bab:1,img:seqImg([{s:'t',c:'yellow'},{s:'t',c:'yellow'},{s:'s',c:'blue'},{s:'t',c:'yellow'},{s:'t',c:'yellow'},{s:'s',c:'blue'},{s:'t',c:'yellow'},{s:'t',c:'yellow'},{q:1}],'Pola dua segitiga kuning lalu satu persegi biru, berulang, diakhiri tanda tanya'),q:'Bentuk yang tepat untuk menggantikan tanda tanya adalah …',o:['Persegi biru','Segitiga kuning','Lingkaran merah','Tidak ada pola'],e:'Polanya dua segitiga lalu satu persegi, jadi setelah dua segitiga datang persegi.'},
+{bab:1,q:'Mengenali hal yang berulang membantu kita …',o:['Menebak kejadian berikutnya dan bekerja lebih cepat','Mengabaikan semua informasi','Menghapus langkah-langkah penting','Membuat masalah makin rumit'],e:'Pengenalan pola membuat kita bisa memprediksi dan bekerja lebih cepat.'},
+{bab:1,img:IMG.peta(),q:'Peta sekolah di gambar hanya memuat ruang kelas, kantin, dan lapangan. Jendela, pohon, dan bangku tidak digambar. Ini contoh …',o:['Abstraksi','Dekomposisi','Pola','Luaran'],e:'Hanya fokus pada hal penting dan mengabaikan yang tidak perlu = abstraksi.'},
+{bab:1,q:'Pepi melihat kucing oren membawa sesuatu ke taman. Di sana Rafi mencari gulungan benang biru yang hilang. Hal paling penting dalam cerita itu adalah …',o:['Rafi kehilangan gulungan benang biru','Kucingnya berwarna oren','Ada sebuah taman','Pepi sedang melihat-lihat'],e:'Inti masalahnya adalah gulungan benang biru milik Rafi hilang.'},
+{bab:1,q:'Kamu mencari buku berjudul “Petualangan Robot Pintar” di perpustakaan. Agar cepat, kamu fokus pada …',o:['Judul buku','Warna dinding','Jumlah rak','Poster di pintu'],e:'Fokus pada informasi yang dicari, yaitu judul buku.'},
+{bab:1,q:'Urutan langkah yang logis untuk menyelesaikan masalah disebut …',o:['Algoritma','Perangkat keras','Kata sandi','Analog'],e:'Algoritma = urutan langkah yang logis dan sistematis.'},
+{bab:1,q:'Urutan yang benar untuk mencuci tangan adalah …',o:['Basahi tangan → sabun → gosok → bilas → keringkan','Sabun → keringkan → basahi → bilas → gosok','Keringkan → bilas → gosok → sabun → basahi','Gosok → basahi → keringkan → sabun → bilas'],e:'Urutan langkah menentukan hasil, itulah algoritma.'},
+{bab:1,q:'Penulisan pseudocode diawali dan diakhiri dengan kata …',o:['Mulai dan Selesai','Buka dan Tutup','Awal dan Akhir','Kirim dan Terima'],e:'Pseudocode diawali “Mulai” dan diakhiri “Selesai”.'},
+{bab:1,img:IMG.pseudo(),q:'Langkah apa yang paling tepat untuk mengisi nomor 2 pada pseudocode membuat teh?',o:['Tuangkan air panas ke dalam gelas','Minum teh','Matikan lampu','Cuci tangan'],e:'Setelah mengambil gelas, tuang air panas, lalu masukkan teh.'},
+
+{bab:2,img:IMG.jam(),q:'Perhatikan gambar. Jam A dan jam B berturut-turut termasuk teknologi …',o:['Analog dan digital','Digital dan analog','Keduanya analog','Keduanya digital'],e:'Jam jarum bekerja secara fisik (analog). Jam angka di layar elektronik adalah digital.'},
+{bab:2,q:'Contoh teknologi digital adalah …',o:['Pesan di aplikasi ponsel','Surat lewat kantor pos','Koran cetak','Jam dinding berjarum'],e:'Pesan di ponsel memakai alat elektronik, jadi digital.'},
+{bab:2,q:'Pasangan teknologi analog dengan versi digitalnya yang tepat adalah …',o:['Koran cetak – portal berita online','Radio – koran cetak','Surat pos – jam jarum','Kaset – papan tulis'],e:'Kegiatannya sama (membaca berita), caranya berbeda.'},
+{bab:2,img:IMG.bagian(),q:'Pada gambar, bagian bertanda B berfungsi untuk …',o:['Mengetik huruf dan angka','Melihat gambar dan teks','Menggerakkan kursor','Memproses semua informasi'],e:'B adalah papan ketik, fungsinya untuk mengetik.'},
+{bab:2,q:'Berikut yang termasuk perangkat lunak adalah …',o:['Windows','Layar','Tetikus','Printer'],e:'Windows adalah program (perangkat lunak). Lainnya bisa disentuh, jadi perangkat keras.'},
+{bab:2,q:'Program utama yang wajib ada di komputer atau ponsel disebut …',o:['Sistem operasi','Printer','Layar','Papan ketik'],e:'Contohnya Windows dan Android.'},
+{bab:2,q:'Bagian komputer yang memproses semua informasi, seperti otaknya komputer, adalah …',o:['CPU','Tetikus','Layar','Pengeras suara'],e:'CPU memproses semua informasi.'},
+{bab:2,img:IMG.ipo(),q:'Perhatikan alur kerja komputer pada gambar. Kotak bertanda tanya adalah …',o:['Proses','Masukan','Luaran','Kata sandi'],e:'Alurnya masukan → proses → luaran.'},
+{bab:2,q:'Printer mencetak dokumen. Dalam alur kerja komputer, printer berperan sebagai perangkat …',o:['Luaran','Masukan','Proses','Lunak'],e:'Printer menghasilkan hasil cetak, jadi alat luaran (output).'},
+{bab:2,q:'Kamu mengetik kata “Koka”, lalu kata itu muncul di layar. Urutan alur yang benar adalah …',o:['Masukan → proses → luaran','Luaran → proses → masukan','Proses → masukan → luaran','Luaran → masukan → proses'],e:'Mengetik = masukan, komputer mengolah = proses, tampil di layar = luaran.'},
+{bab:2,img:IMG.url(),q:'Perhatikan gambar. Tanda apa pada situs A yang menunjukkan situs itu lebih aman?',o:['Alamat diawali https:// dan ada gembok','Ada tulisan hadiah gratis','Alamatnya sangat panjang','Banyak gambar menarik'],e:'Periksa https:// dan gambar gembok sebelum membuka situs.'},
+{bab:2,img:IMG.pesan(),q:'Kamu menerima pesan seperti pada gambar. Yang sebaiknya kamu lakukan adalah …',o:['Tidak mengeklik tautan dan bertanya pada orang dewasa','Mengeklik tautan agar cepat dapat hadiah','Mengirim nomor telepon agar hadiah sampai','Meneruskan pesan ke semua teman'],e:'Tautan dari orang tak dikenal bisa berbahaya. Jangan klik, tanyakan pada orang dewasa.'},
+{bab:2,q:'Informasi yang harus kita rahasiakan adalah …',o:['Kata sandi dan alamat rumah','Hobi','Makanan kesukaan','Warna kesukaan'],e:'Kata sandi, alamat, nama lengkap, dan nomor telepon dijaga. Hobi dan kesukaan lebih aman dibagikan.'},
+{bab:2,img:IMG.foto(),q:'Seorang anak mengunggah foto seperti pada gambar ke media sosial. Risikonya adalah …',o:['Orang asing bisa tahu siapa dia dan di mana sekolahnya','Fotonya akan otomatis dihapus','Ponselnya menjadi lebih cepat','Tidak ada risiko karena hanya foto'],e:'Seragam dan nama sekolah bisa membocorkan informasi pribadi.'},
+{bab:2,q:'Kata sandi yang paling kuat adalah …',o:['S!ap4M4kan','password','andi1234','sayasukaikan'],e:'Kata sandi kuat memadukan huruf besar-kecil, angka, dan simbol.'}
+];
+
+var asm=null,asmMode='end';
+function asmBuild(){
+  return {live:asmMode==='live',i:0,onlyWrong:false,res:null,
+   ans:ASM.map(function(){return -1}),
+   qs:shuffle(ASM).map(function(r){return {q:r.q,img:r.img||'',e:r.e,bab:r.bab,opts:shuffle(r.o.map(function(t,i){return {t:t,ok:i===0}}))}})};
+}
+function nAnswered(){return asm.ans.filter(function(a){return a>=0}).length}
+function vAsmIntro(){
+  var p=P(),a=p.asm;
+  var imgs=ASM.filter(function(q){return q.img}).length;
+  app.innerHTML='<div class="qhead"><button class="x" data-a="home">←</button><h2 style="font-size:1.15rem">📝 Latihan Asesmen Sumatif</h2></div>'+
+   '<div class="card"><div class="hero"><div class="koka">🤖</div><div><b>'+ASM.length+' soal pilihan ganda</b><div class="muted">Soal Bab 1–2, 4 pilihan, '+imgs+' di antaranya bergambar. Boleh dikerjakan kapan saja.</div></div></div>'+
+   (a?'<div class="stat"><div><small>Nilai terbaik</small>🏅 '+a.best+'</div><div><small>Terakhir</small>'+a.last+'</div><div><small>Percobaan</small>'+a.n+'×</div></div>':'')+'</div>'+
+   '<div class="sec">Pilih cara mengerjakan</div>'+
+   '<div class="opts"><button class="opt '+(asmMode==='end'?'sel':'')+'" data-a="asmmode" data-m="end"><b class="lt">🎓</b>Seperti asesmen sungguhan<br><span class="muted">Jawaban dikoreksi di akhir, bisa pindah soal dan ganti jawaban</span></button>'+
+   '<button class="opt '+(asmMode==='live'?'sel':'')+'" data-a="asmmode" data-m="live"><b class="lt">💡</b>Koreksi langsung<br><span class="muted">Tiap soal langsung ada benar/salah dan pembahasan</span></button></div>'+
+   '<button class="primary ok" data-a="asmstart">Mulai mengerjakan 🚀</button>';
+}
+function vAsm(){
+  var q=asm.qs[asm.i],ans=asm.ans[asm.i],lock=asm.live&&ans>=0,last=asm.i===asm.qs.length-1;
+  var h='<div class="qhead"><button class="x" data-a="asmquit">✕</button><div class="bar"><i style="width:'+((asm.i+1)/asm.qs.length*100)+'%"></i></div><div class="muted" style="font-weight:700">'+nAnswered()+'/'+asm.qs.length+'</div></div>';
+  h+='<div class="qbox"><div class="qtype">Soal '+(asm.i+1)+' dari '+asm.qs.length+'</div>'+q.img+'<h2 class="q">'+esc(q.q)+'</h2><div class="opts">';
+  q.opts.forEach(function(o,k){
+    var c='opt';
+    if(lock){if(o.ok)c+=' ok';else if(k===ans)c+=' bad'}
+    else if(k===ans)c+=' sel';
+    h+='<button class="'+c+'" data-a="asmopt" data-i="'+k+'" '+(lock?'disabled':'')+'><b class="lt">'+'ABCD'.charAt(k)+'</b>'+esc(o.t)+'</button>';
+  });
+  h+='</div>';
+  if(lock){var ok=q.opts[ans].ok;h+='<div class="fb inl '+(ok?'perfect':'bad')+'"><h3>'+(ok?'Benar! 🎉':'Belum tepat 💔')+'</h3><p>'+esc(q.e)+'</p></div>'}
+  h+='</div>';
+  h+='<div class="navrow"><button class="btn" data-a="asmprev" '+(asm.i===0?'disabled':'')+'>◀ Sebelumnya</button><button class="btn" data-a="asmnext" '+((last||(asm.live&&ans<0))?'disabled':'')+'>Lanjut ▶</button></div>';
+  h+='<div class="qgrid">'+asm.qs.map(function(qq,i){
+    var a=asm.ans[i],c='qn';
+    if(a>=0){c+=asm.live?(qq.opts[a].ok?' ok':' bad'):' an'}
+    if(i===asm.i)c+=' cur';
+    return '<button class="'+c+'" data-a="asmgo" data-i="'+i+'" aria-label="Soal '+(i+1)+'">'+(i+1)+'</button>';
+  }).join('')+'</div>';
+  h+='<button class="primary '+(nAnswered()===asm.qs.length?'ok':'ghost')+'" data-a="asmfin">Kumpulkan jawaban ✔</button>';
+  app.innerHTML=h;
+}
+function asmFinish(){
+  var p=P(),ok=0,b={1:0,2:0},t={1:0,2:0};
+  asm.qs.forEach(function(q,i){t[q.bab]++;var a=asm.ans[i];if(a>=0&&q.opts[a].ok){ok++;b[q.bab]++}});
+  var score=Math.round(ok/asm.qs.length*100),old=p.asm,before=earned(p);
+  p.asm={best:Math.max(score,old?old.best:0),last:score,n:(old?old.n:0)+1};
+  touchStreak(p);save();
+  asm.res={ok:ok,score:score,b:b,t:t,best:score>(old?old.best:-1),nb:earned(p).filter(function(x){return before.indexOf(x)<0})};
+  if(score>=70){sfx.win();confetti()}
+  go('asmres');
+}
+function vAsmRes(){
+  var r=asm.res,s=r.score;
+  var pred=s>=85?['🏆','Sangat baik!']:s>=70?['🎉','Baik!']:s>=56?['💪','Cukup. Ulangi materi yang masih keliru.']:['📚','Ayo belajar lagi, kamu pasti bisa!'];
+  var badges=r.nb.map(function(id){var b=BADGES.filter(function(x){return x.id===id})[0];return '<span class="chip">'+b.e+' '+esc(b.t)+'</span>'}).join(' ');
+  var wrong=asm.qs.length-r.ok;
+  app.innerHTML='<div class="card res"><div class="cbig">'+pred[0]+'</div><h2>'+pred[1]+'</h2><div class="bigstars" style="font-size:3rem;color:var(--pri)">'+s+'</div>'+
+   '<div class="muted">Nilai (0–100)'+(r.best&&asm.res.score>0?' · nilai terbaikmu!':'')+'</div>'+
+   '<div class="stat"><div><small>Benar</small>'+r.ok+'</div><div><small>Salah/kosong</small>'+wrong+'</div><div><small>Terbaik</small>'+P().asm.best+'</div></div>'+
+   '<div class="stat"><div><small>Bab 1</small>'+r.b[1]+' / '+r.t[1]+'</div><div><small>Bab 2</small>'+r.b[2]+' / '+r.t[2]+'</div></div>'+
+   (badges?'<p><b>Lencana baru!</b></p><div class="row" style="justify-content:center">'+badges+'</div>':'')+'</div>'+
+   '<button class="primary" data-a="asmrev">🔍 Lihat pembahasan</button>'+
+   '<button class="primary ghost" data-a="asmstart">🔄 Ulangi dengan soal diacak</button>'+
+   '<button class="primary ghost" data-a="home">🗺️ Kembali ke peta</button>';
+}
+function vAsmRev(){
+  var h='<div class="qhead"><button class="x" data-a="asmback">←</button><h2 style="font-size:1.15rem">🔍 Pembahasan</h2></div>'+
+   '<button class="btn" style="width:100%" data-a="asmflt">'+(asm.onlyWrong?'✅ Hanya yang salah/kosong (ketuk untuk semua)':'Tampilkan hanya yang salah/kosong')+'</button>';
+  var n=0;
+  asm.qs.forEach(function(q,i){
+    var a=asm.ans[i],good=a>=0&&q.opts[a].ok;
+    if(asm.onlyWrong&&good)return;
+    n++;
+    h+='<div class="card rv"><div class="qtype">Soal '+(i+1)+' · Bab '+q.bab+' · '+(good?'✅ Benar':(a<0?'⚪ Tidak dijawab':'❌ Salah'))+'</div>'+q.img+'<h3 class="q" style="font-size:1.05rem">'+esc(q.q)+'</h3>';
+    q.opts.forEach(function(o,k){
+      var c='opt';if(o.ok)c+=' ok';else if(k===a)c+=' bad';
+      h+='<div class="'+c+'"><b class="lt">'+'ABCD'.charAt(k)+'</b>'+esc(o.t)+(k===a?'<span class="tag">'+(o.ok?'JAWABANMU ✓':'JAWABANMU')+'</span>':'')+'</div>';
+    });
+    h+='<div class="ex">💡 '+esc(q.e)+'</div></div>';
+  });
+  if(!n)h+='<div class="card res"><div class="cbig">🌟</div><b>Semua jawabanmu benar!</b></div>';
+  h+='<button class="primary ghost" data-a="asmback">Kembali ke nilai</button>';
+  app.innerHTML=h;
+}
+
+/* ================= EVENTS ================= */
+var H={
+  begin:function(){
+    var v=($('#nm').value||'').trim().slice(0,16);
+    if(!v){$('#nm').focus();return}
+    if(!DB.players[v])DB.players[v]=newPlayer(v);
+    DB.cur=v;save();go('home');
+  },
+  pl:function(d){if(DB.players[d.n]){DB.cur=d.n;save();go('home')}},
+  del:function(d){
+    if(confirm('Hapus pemain “'+d.n+'” beserta kemajuannya?')){
+      delete DB.players[d.n];if(DB.cur===d.n)DB.cur=null;save();render();
+    }
+  },
+  who:function(){go('welcome')},
+  snd:function(){DB.sound=!DB.sound;save();renderTop();if(DB.sound)beep(660,.1)},
+  kelas:function(){DB.kelas=!DB.kelas;save();render()},
+  kamus:function(){go('kamus')},
+  board:function(){go('board')},
+  home:function(){go('home')},
+  start:function(d){startLevel(+d.id)},
+  cnext:function(){run.card++;render()},
+  cgo:function(){go('play')},
+  opt:function(d){onOpt(+d.i)},
+  tf:function(d){onTf(+d.v)},
+  pick:function(d){onPick(+d.id)},
+  unpick:function(d){onUnpick(+d.k)},
+  check:onCheck,
+  bk:function(d){onBk(+d.i)},
+  ml:function(d){onMl(+d.id)},
+  mr:function(d,el){onMr(+d.id,el)},
+  asmintro:function(){go('asmintro')},
+  asmmode:function(d){asmMode=d.m==='live'?'live':'end';render()},
+  asmstart:function(){asm=asmBuild();go('asm')},
+  asmopt:function(d){
+    var i=+d.i;if(asm.live&&asm.ans[asm.i]>=0)return;
+    asm.ans[asm.i]=i;
+    if(asm.live){if(asm.qs[asm.i].opts[i].ok)sfx.ok();else{sfx.bad();vib(80)}}
+    render();
+  },
+  asmprev:function(){if(asm.i>0){asm.i--;render();window.scrollTo(0,0)}},
+  asmnext:function(){if(asm.i<asm.qs.length-1){asm.i++;render();window.scrollTo(0,0)}},
+  asmgo:function(d){asm.i=+d.i;render();window.scrollTo(0,0)},
+  asmfin:function(){
+    var left=asm.qs.length-nAnswered();
+    if(left>0&&!confirm('Masih ada '+left+' soal belum dijawab. Kumpulkan sekarang?'))return;
+    asmFinish();
+  },
+  asmquit:function(){
+    if(nAnswered()>0&&!confirm('Keluar dari latihan? Jawabanmu akan hilang.'))return;
+    go('asmintro');
+  },
+  asmrev:function(){asm.onlyWrong=false;go('asmrev')},
+  asmflt:function(){asm.onlyWrong=!asm.onlyWrong;render()},
+  asmback:function(){go('asmres')},
+  next:function(){
+    if(run.hearts<=0||run.i+1>=run.qs.length){endRun();return}
+    run.i++;render();window.scrollTo(0,0);
+  }
+};
+document.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('[data-a]'):null;
+  if(!el||el.disabled)return;
+  var f=H[el.dataset.a];if(f)f(el.dataset,el);
+});
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='kq'){var l=$('#kl');if(l)l.innerHTML=kamusList(e.target.value)}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target&&e.target.id==='nm')H.begin();
+});
+
+/* ================= START ================= */
+if(DB.cur&&DB.players[DB.cur])view={name:'home'};else{DB.cur=null;view={name:'welcome'}}
+render();
+window.KKA={levels:LV.length};
+})();
+</script>
+</body>
+</html>
